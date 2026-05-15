@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stays — AI Content for Hospitality</title>
+<title>Stays — Social Media System for Hospitality</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,7 +29,6 @@
     cursor: none;
   }
 
-  /* Custom cursor */
   .cursor {
     width: 8px; height: 8px;
     background: #D4873A;
@@ -40,6 +39,7 @@
     transform: translate(-50%, -50%);
     transition: width 0.2s, height 0.2s, opacity 0.2s;
   }
+
   .cursor-ring {
     width: 32px; height: 32px;
     border: 1px solid rgba(201,169,110,0.4);
@@ -51,7 +51,6 @@
     transition: all 0.12s ease;
   }
 
-  /* Nav */
   nav {
     position: fixed; top: 0; left: 0; right: 0;
     z-index: 100;
@@ -62,11 +61,13 @@
     border-bottom: 1px solid transparent;
     transition: all 0.4s;
   }
+
   nav.scrolled {
     background: rgba(14,13,11,0.92);
     backdrop-filter: blur(12px);
     border-bottom-color: var(--border);
   }
+
   .logo {
     font-family: 'Cormorant Garamond', serif;
     font-size: 22px;
@@ -75,6 +76,13 @@
     color: var(--gold);
     text-transform: uppercase;
   }
+
+  .logo img {
+    width: 150px;
+    height: auto;
+    display: block;
+  }
+
   .nav-tag {
     font-size: 10px;
     letter-spacing: 0.2em;
@@ -82,7 +90,6 @@
     text-transform: uppercase;
   }
 
-  /* Hero */
   .hero {
     min-height: 100vh;
     display: flex;
@@ -118,6 +125,7 @@
     opacity: 0;
     animation: fadeUp 0.8s ease 0.2s forwards;
   }
+
   .hero-eyebrow span {
     display: inline-block;
     width: 30px;
@@ -137,13 +145,14 @@
     opacity: 0;
     animation: fadeUp 0.9s ease 0.4s forwards;
   }
+
   h1 em {
     font-style: italic;
     color: var(--gold);
   }
 
   .hero-sub {
-    max-width: 480px;
+    max-width: 520px;
     font-size: 13px;
     line-height: 1.8;
     color: var(--muted);
@@ -152,7 +161,6 @@
     animation: fadeUp 0.9s ease 0.6s forwards;
   }
 
-  /* Waitlist form */
   .waitlist-form {
     display: flex;
     gap: 0;
@@ -160,6 +168,7 @@
     opacity: 0;
     animation: fadeUp 0.9s ease 0.8s forwards;
   }
+
   .waitlist-form input {
     flex: 1;
     background: rgba(242,237,228,0.05);
@@ -174,11 +183,14 @@
     outline: none;
     transition: border-color 0.3s, background 0.3s;
   }
+
   .waitlist-form input::placeholder { color: var(--muted); }
+
   .waitlist-form input:focus {
     border-color: rgba(201,169,110,0.5);
     background: rgba(242,237,228,0.08);
   }
+
   .waitlist-form button {
     background: #D4873A;
     border: 1px solid #D4873A;
@@ -193,6 +205,7 @@
     transition: background 0.3s, color 0.3s;
     white-space: nowrap;
   }
+
   .waitlist-form button:hover {
     background: #E8A05A;
   }
@@ -213,9 +226,9 @@
     color: var(--gold);
     margin-top: 16px;
   }
+
   .success-msg.show { display: block; }
 
-  /* Scroll indicator */
   .scroll-hint {
     position: absolute;
     bottom: 40px; left: 60px;
@@ -229,13 +242,13 @@
     opacity: 0;
     animation: fadeUp 0.9s ease 1.2s forwards;
   }
+
   .scroll-line {
     width: 40px; height: 1px;
     background: var(--muted);
     animation: expandLine 2s ease 1.5s infinite;
   }
 
-  /* Stats bar */
   .stats-bar {
     padding: 32px 60px;
     border-top: 1px solid var(--border);
@@ -244,11 +257,13 @@
     gap: 80px;
     background: rgba(238,240,232,0.02);
   }
+
   .stat {
     display: flex;
     flex-direction: column;
     gap: 4px;
   }
+
   .stat-num {
     font-family: 'Cormorant Garamond', serif;
     font-size: 36px;
@@ -256,6 +271,7 @@
     color: var(--gold);
     line-height: 1;
   }
+
   .stat-label {
     font-size: 10px;
     letter-spacing: 0.15em;
@@ -263,7 +279,6 @@
     text-transform: uppercase;
   }
 
-  /* How it works */
   .section {
     padding: 120px 60px;
   }
@@ -278,6 +293,7 @@
     align-items: center;
     gap: 16px;
   }
+
   .section-label::before {
     content: '';
     display: block;
@@ -291,17 +307,18 @@
     font-weight: 300;
     line-height: 1.05;
     margin-bottom: 80px;
-    max-width: 700px;
+    max-width: 760px;
   }
+
   h2 em { font-style: italic; color: var(--gold); }
 
-  /* Steps */
   .steps {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 2px;
     background: var(--border);
   }
+
   .step {
     background: var(--dark);
     padding: 48px 40px;
@@ -309,7 +326,9 @@
     overflow: hidden;
     transition: background 0.4s;
   }
+
   .step:hover { background: var(--warm); }
+
   .step::before {
     content: '';
     position: absolute;
@@ -320,6 +339,7 @@
     transform-origin: left;
     transition: transform 0.4s ease;
   }
+
   .step:hover::before { transform: scaleX(1); }
 
   .step-num {
@@ -331,6 +351,7 @@
     margin-bottom: 32px;
     transition: color 0.4s;
   }
+
   .step:hover .step-num { color: rgba(201,169,110,0.2); }
 
   .step-title {
@@ -340,34 +361,38 @@
     color: var(--cream);
     margin-bottom: 16px;
   }
+
   .step-desc {
     font-size: 12px;
     line-height: 1.8;
     color: var(--muted);
   }
 
-  /* Features */
   .features-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 2px;
     background: var(--border);
   }
+
   .feature {
     background: var(--dark);
     padding: 48px 48px;
     border-left: 1px solid transparent;
     transition: all 0.3s;
   }
+
   .feature:hover {
     background: var(--warm);
     border-left-color: var(--gold);
   }
+
   .feature-icon {
     font-size: 24px;
     margin-bottom: 24px;
     display: block;
   }
+
   .feature-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: 20px;
@@ -375,24 +400,26 @@
     color: var(--cream);
     margin-bottom: 12px;
   }
+
   .feature-desc {
     font-size: 12px;
     line-height: 1.8;
     color: var(--muted);
   }
 
-  /* Pricing */
   .pricing-section {
     padding: 120px 60px;
     background: var(--warm);
   }
+
   .pricing-card {
-    max-width: 480px;
+    max-width: 520px;
     border: 1px solid var(--border);
     padding: 60px;
     position: relative;
     overflow: hidden;
   }
+
   .pricing-card::before {
     content: '';
     position: absolute;
@@ -400,6 +427,7 @@
     height: 2px;
     background: linear-gradient(90deg, var(--gold), transparent);
   }
+
   .pricing-badge {
     display: inline-block;
     font-size: 9px;
@@ -410,6 +438,7 @@
     padding: 4px 12px;
     margin-bottom: 32px;
   }
+
   .pricing-price {
     font-family: 'Cormorant Garamond', serif;
     font-size: 72px;
@@ -418,17 +447,20 @@
     line-height: 1;
     margin-bottom: 8px;
   }
+
   .pricing-price span {
     font-size: 20px;
     color: var(--muted);
     vertical-align: super;
   }
+
   .pricing-period {
     font-size: 11px;
     letter-spacing: 0.1em;
     color: var(--muted);
     margin-bottom: 40px;
   }
+
   .pricing-strikethrough {
     font-size: 11px;
     color: var(--muted);
@@ -436,10 +468,12 @@
     margin-bottom: 40px;
     display: block;
   }
+
   .pricing-features {
     list-style: none;
     margin-bottom: 40px;
   }
+
   .pricing-features li {
     font-size: 12px;
     line-height: 1.6;
@@ -450,6 +484,7 @@
     align-items: center;
     gap: 12px;
   }
+
   .pricing-features li::before {
     content: '—';
     color: var(--gold);
@@ -473,12 +508,12 @@
     width: 100%;
     text-align: center;
   }
+
   .cta-btn:hover {
     background: #D4873A;
     color: var(--dark);
   }
 
-  /* Testimonial */
   .testimonial-section {
     padding: 120px 60px;
     display: grid;
@@ -486,6 +521,7 @@
     gap: 120px;
     align-items: center;
   }
+
   .testimonial-quote {
     font-family: 'Cormorant Garamond', serif;
     font-size: 32px;
@@ -496,6 +532,7 @@
     position: relative;
     padding-left: 32px;
   }
+
   .testimonial-quote::before {
     content: '"';
     position: absolute;
@@ -504,6 +541,7 @@
     color: var(--gold);
     line-height: 1;
   }
+
   .testimonial-author {
     margin-top: 32px;
     font-size: 11px;
@@ -511,6 +549,7 @@
     color: var(--muted);
     text-transform: uppercase;
   }
+
   .testimonial-visual {
     aspect-ratio: 1;
     background: var(--warm);
@@ -522,15 +561,18 @@
     position: relative;
     overflow: hidden;
   }
+
   .tv-bg {
     position: absolute; inset: 0;
     background: 
       radial-gradient(ellipse 60% 60% at 50% 30%, rgba(62,140,86,0.12) 0%, transparent 60%);
   }
+
   .tv-sample {
     position: relative;
     z-index: 1;
   }
+
   .tv-sample-label {
     font-size: 9px;
     letter-spacing: 0.2em;
@@ -538,6 +580,7 @@
     text-transform: uppercase;
     margin-bottom: 16px;
   }
+
   .tv-post {
     background: rgba(242,237,228,0.04);
     border: 1px solid var(--border);
@@ -547,6 +590,7 @@
     color: var(--cream);
     border-left: 2px solid var(--gold);
   }
+
   .tv-tags {
     margin-top: 12px;
     font-size: 10px;
@@ -554,7 +598,6 @@
     letter-spacing: 0.05em;
   }
 
-  /* Final CTA */
   .final-cta {
     padding: 120px 60px;
     text-align: center;
@@ -563,6 +606,7 @@
     position: relative;
     overflow: hidden;
   }
+
   .final-cta::before {
     content: 'STAYS';
     position: absolute;
@@ -576,13 +620,16 @@
     white-space: nowrap;
     pointer-events: none;
   }
+
   .final-cta h2 { margin: 0 auto 48px; max-width: 600px; text-align: center; }
+
   .final-form {
     display: flex;
     gap: 0;
     max-width: 440px;
     margin: 0 auto;
   }
+
   .final-form input {
     flex: 1;
     background: rgba(242,237,228,0.05);
@@ -597,8 +644,11 @@
     outline: none;
     transition: border-color 0.3s;
   }
+
   .final-form input::placeholder { color: var(--muted); }
+
   .final-form input:focus { border-color: rgba(201,169,110,0.5); }
+
   .final-form button {
     background: #D4873A;
     border: 1px solid #D4873A;
@@ -612,9 +662,9 @@
     cursor: none;
     transition: background 0.3s;
   }
+
   .final-form button:hover { background: #E8A05A; }
 
-  /* Footer */
   footer {
     padding: 40px 60px;
     border-top: 1px solid var(--border);
@@ -622,6 +672,7 @@
     justify-content: space-between;
     align-items: center;
   }
+
   .footer-logo {
     font-family: 'Cormorant Garamond', serif;
     font-size: 16px;
@@ -630,17 +681,24 @@
     color: var(--gold);
     text-transform: uppercase;
   }
+
+  .footer-logo img {
+    width: 90px;
+    height: auto;
+    display: block;
+  }
+
   .footer-copy {
     font-size: 10px;
     letter-spacing: 0.1em;
     color: var(--muted);
   }
 
-  /* Animations */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(24px); }
     to { opacity: 1; transform: translateY(0); }
   }
+
   @keyframes expandLine {
     0%, 100% { transform: scaleX(1); opacity: 0.5; }
     50% { transform: scaleX(1.5); opacity: 1; }
@@ -651,24 +709,85 @@
     transform: translateY(32px);
     transition: opacity 0.8s ease, transform 0.8s ease;
   }
+
   .reveal.visible {
     opacity: 1;
     transform: translateY(0);
   }
 
-  /* Mobile */
   @media (max-width: 768px) {
+    body {
+      cursor: auto;
+    }
+
+    .cursor, .cursor-ring {
+      display: none;
+    }
+
     nav, .hero, .section, .pricing-section, .testimonial-section, .final-cta, footer {
       padding-left: 24px;
       padding-right: 24px;
     }
-    .stats-bar { flex-wrap: wrap; gap: 40px; padding: 32px 24px; }
-    .steps { grid-template-columns: 1fr; }
-    .features-grid { grid-template-columns: 1fr; }
-    .testimonial-section { grid-template-columns: 1fr; gap: 60px; }
-    .waitlist-form, .final-form { flex-direction: column; }
-    .waitlist-form input, .final-form input { border-right: 1px solid var(--border); border-bottom: none; }
-    .waitlist-form button, .final-form button { width: 100%; }
+
+    nav {
+      padding-top: 22px;
+      padding-bottom: 22px;
+    }
+
+    .logo img {
+      width: 118px;
+    }
+
+    .nav-tag {
+      font-size: 8px;
+      letter-spacing: 0.12em;
+    }
+
+    .hero {
+      padding-top: 140px;
+    }
+
+    .stats-bar {
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 32px 24px;
+    }
+
+    .steps {
+      grid-template-columns: 1fr;
+    }
+
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .testimonial-section {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+
+    .waitlist-form, .final-form {
+      flex-direction: column;
+    }
+
+    .waitlist-form input, .final-form input {
+      border-right: 1px solid var(--border);
+      border-bottom: none;
+    }
+
+    .waitlist-form button, .final-form button {
+      width: 100%;
+    }
+
+    footer {
+      flex-direction: column;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .scroll-hint {
+      left: 24px;
+    }
   }
 </style>
 </head>
@@ -679,17 +798,16 @@
 
 <nav id="nav">
   <div class="logo">Stays</div>
-  <div class="nav-tag">AI · Hospitality · Content</div>
+  <div class="nav-tag">Hospitality · Social System</div>
 </nav>
 
-<!-- Hero -->
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
 
-  <p class="hero-eyebrow"><span></span>Launching soon — join the waitlist</p>
-  <h1>Your brand.<br><em>Every week.</em><br>Without the effort.</h1>
-  <p class="hero-sub">Stays generates on-brand social content for boutique hotels and restaurants — captions, hashtags, and posting schedules — tailored to your visual identity and voice.</p>
+  <p class="hero-eyebrow"><span></span>Launching soon — built for small hospitality teams</p>
+  <h1>Your hotel’s<br><em>social media</em><br>on autopilot.</h1>
+  <p class="hero-sub">Stays gives boutique hotels and restaurants a ready-to-use monthly social system — content ideas, captions, hashtags, posting schedules, and brand consistency without hiring an agency.</p>
 
   <div class="waitlist-form">
     <input type="email" id="heroEmail" placeholder="your@email.com" />
@@ -704,19 +822,18 @@
   </div>
 </section>
 
-<!-- Stats -->
 <div class="stats-bar reveal">
   <div class="stat">
-    <div class="stat-num">82%</div>
-    <div class="stat-label">of restaurants fail at social media</div>
-  </div>
-  <div class="stat">
-    <div class="stat-num">68%</div>
-    <div class="stat-label">of guests check social before visiting</div>
-  </div>
-  <div class="stat">
     <div class="stat-num">30+</div>
-    <div class="stat-label">posts generated every month</div>
+    <div class="stat-label">ready-to-use content ideas each month</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">1</div>
+    <div class="stat-label">simple monthly content workflow</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">0</div>
+    <div class="stat-label">blank-page content planning</div>
   </div>
   <div class="stat">
     <div class="stat-num">$49</div>
@@ -724,31 +841,29 @@
   </div>
 </div>
 
-<!-- How it works -->
 <section class="section">
   <div class="section-label reveal">How it works</div>
-  <h2 class="reveal">Three steps to a <em>full month</em> of content.</h2>
+  <h2 class="reveal">A monthly social workflow, <em>not another blank AI tool.</em></h2>
 
   <div class="steps reveal">
     <div class="step">
       <div class="step-num">01</div>
-      <div class="step-title">Tell us your brand</div>
-      <div class="step-desc">Upload your logo, choose your colors, describe your tone. Stays learns your visual identity in minutes — not weeks.</div>
+      <div class="step-title">Set your brand once</div>
+      <div class="step-desc">Add your tone, audience, offers, visual style, and property details. Stays keeps your content consistent month after month.</div>
     </div>
     <div class="step">
       <div class="step-num">02</div>
-      <div class="step-title">AI does the work</div>
-      <div class="step-desc">Our system generates 30 on-brand captions, hashtag sets, and a posting schedule optimized for hospitality audiences.</div>
+      <div class="step-title">Get a ready content plan</div>
+      <div class="step-desc">Receive a hospitality-specific monthly calendar with captions, hashtags, seasonal prompts, and post ideas already organized.</div>
     </div>
     <div class="step">
       <div class="step-num">03</div>
-      <div class="step-title">Review & publish</div>
-      <div class="step-desc">Approve what you love, edit what you want. Schedule directly to Instagram and Facebook with one click.</div>
+      <div class="step-title">Review, edit, publish</div>
+      <div class="step-desc">Tweak what you want, approve what works, and keep your social presence active without starting from scratch every week.</div>
     </div>
   </div>
 </section>
 
-<!-- Features -->
 <section class="section" style="padding-top: 0;">
   <div class="section-label reveal">Built for hospitality</div>
   <h2 class="reveal">Everything a boutique<br>property <em>actually needs.</em></h2>
@@ -756,51 +871,49 @@
   <div class="features-grid reveal">
     <div class="feature">
       <span class="feature-icon">✦</span>
-      <div class="feature-title">Brand voice training</div>
-      <div class="feature-desc">Stays learns the tone of luxury, casual, or family-friendly — and stays consistent across every single post.</div>
+      <div class="feature-title">Hospitality-first content system</div>
+      <div class="feature-desc">Content is shaped around stays, dining, amenities, offers, guest experience, local moments, and seasonal demand.</div>
     </div>
     <div class="feature">
       <span class="feature-icon">◈</span>
-      <div class="feature-title">Seasonal content calendars</div>
-      <div class="feature-desc">Holidays, local events, peak travel seasons — your content calendar reflects what's actually relevant to your guests.</div>
+      <div class="feature-title">Brand consistency every month</div>
+      <div class="feature-desc">Your tone, positioning, and visual direction stay aligned so every post feels like it came from the same brand.</div>
     </div>
     <div class="feature">
       <span class="feature-icon">⬡</span>
-      <div class="feature-title">Hospitality-specific captions</div>
-      <div class="feature-desc">Not generic AI copy. Captions written with the language of travel, dining, and guest experience built in.</div>
+      <div class="feature-title">Seasonal and local campaign ideas</div>
+      <div class="feature-desc">Plan around holidays, local events, peak travel seasons, menu moments, and property-specific promotions.</div>
     </div>
     <div class="feature">
       <span class="feature-icon">◎</span>
-      <div class="feature-title">Direct scheduling</div>
-      <div class="feature-desc">Connect your Instagram and Facebook. Approve posts and schedule them without leaving the platform.</div>
+      <div class="feature-title">Built for small teams</div>
+      <div class="feature-desc">Designed for owners, managers, and lean marketing teams who need a clear plan without another complicated platform.</div>
     </div>
   </div>
 </section>
 
-<!-- Testimonial -->
 <section class="testimonial-section">
   <div class="reveal">
     <div class="testimonial-quote">
-      We used to spend hours every week on content. Now it just shows up, on-brand, ready to post.
+      We used to spend hours every week figuring out what to post. Now there’s a clear monthly plan we can actually follow.
     </div>
-    <div class="testimonial-author">Early beta user — Boutique hotel, Vancouver BC</div>
+    <div class="testimonial-author">Early concept feedback — Boutique hospitality team</div>
   </div>
   <div class="testimonial-visual reveal">
     <div class="tv-bg"></div>
     <div class="tv-sample">
-      <div class="tv-sample-label">Sample generated post</div>
+      <div class="tv-sample-label">Sample content direction</div>
       <div class="tv-post">
         Sunday mornings were made for this. Linger over breakfast, let the day arrive on its own terms — our dining room is yours until noon.
-        <div class="tv-tags">#BoutiqueHotel #SlowMorning #VancouverEats #HospitalityLife</div>
+        <div class="tv-tags">#BoutiqueHotel #SlowMorning #WeekendStay #HospitalityLife</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Pricing -->
 <section class="pricing-section">
   <div class="section-label reveal">Simple pricing</div>
-  <h2 class="reveal">One plan.<br><em>Everything included.</em></h2>
+  <h2 class="reveal">One monthly system.<br><em>Everything included.</em></h2>
 
   <div class="pricing-card reveal">
     <div class="pricing-badge">Early access</div>
@@ -808,21 +921,20 @@
     <div class="pricing-period">per month, billed monthly</div>
     <span class="pricing-strikethrough">Regular price: $79/month</span>
     <ul class="pricing-features">
-      <li>30 AI-generated captions per month</li>
-      <li>Custom brand voice & tone profile</li>
-      <li>Hashtag sets optimized for hospitality</li>
-      <li>Monthly content calendar</li>
-      <li>Instagram & Facebook scheduling</li>
-      <li>Seasonal & event-based content</li>
-      <li>Priority support for early members</li>
+      <li>Monthly hospitality content calendar</li>
+      <li>30+ ready-to-use post ideas and captions</li>
+      <li>Brand voice and tone profile</li>
+      <li>Hashtag sets for hotels and restaurants</li>
+      <li>Seasonal and event-based campaign prompts</li>
+      <li>Visual direction notes for each post</li>
+      <li>Priority feedback for early members</li>
     </ul>
     <a href="#final" class="cta-btn">Secure early access pricing</a>
   </div>
 </section>
 
-<!-- Final CTA -->
 <section class="final-cta" id="final">
-  <h2 class="reveal">Ready to stop stressing<br>about <em>what to post?</em></h2>
+  <h2 class="reveal">Stop asking<br><em>“what should we post?”</em></h2>
   <div class="final-form reveal">
     <input type="email" id="finalEmail" placeholder="your@email.com" />
     <button onclick="handleSignup('finalEmail', 'finalSuccess')">Join waitlist</button>
@@ -833,11 +945,10 @@
 
 <footer>
   <div class="footer-logo">Stays</div>
-  <div class="footer-copy">© 2026 Stays. AI content for hospitality.</div>
+  <div class="footer-copy">© 2026 Stays. Social media systems for hospitality.</div>
 </footer>
 
 <script>
-  // Cursor
   const cursor = document.getElementById('cursor');
   const ring = document.getElementById('cursorRing');
   let mx = 0, my = 0, rx = 0, ry = 0;
@@ -850,7 +961,7 @@
 
   function animateRing() {
     rx += (mx - rx) * 0.12;
-    ry += (my - ry) *.12;
+    ry += (my - ry) * 0.12;
     ring.style.left = rx + 'px';
     ring.style.top = ry + 'px';
     requestAnimationFrame(animateRing);
@@ -872,13 +983,11 @@
     });
   });
 
-  // Nav scroll
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 40);
   });
 
-  // Reveal on scroll
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -890,10 +999,10 @@
   }, { threshold: 0.1 });
   reveals.forEach(el => observer.observe(el));
 
-  // Waitlist signup
   async function handleSignup(inputId, successId) {
     const emailEl = document.getElementById(inputId);
     const email = emailEl.value.trim();
+
     if (!email || !email.includes('@')) {
       emailEl.style.borderColor = 'rgba(201,100,100,0.5)';
       setTimeout(() => emailEl.style.borderColor = '', 1500);
@@ -906,15 +1015,12 @@
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({ email })
       });
-    } catch (e) {
-      // Silent fail — user still sees success
-    }
+    } catch (e) {}
 
     emailEl.value = '';
     document.getElementById(successId).classList.add('show');
   }
 
-  // Enter key on inputs
   document.querySelectorAll('input[type=email]').forEach(input => {
     input.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
