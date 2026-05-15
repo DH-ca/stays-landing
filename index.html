@@ -9,13 +9,13 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --cream: #F2EDE4;
-    --dark: #0E0D0B;
-    --warm: #1A1814;
-    --gold: #C9A96E;
-    --gold-light: #E8D5B0;
-    --muted: #6B6560;
-    --border: rgba(201,169,110,0.2);
+    --cream: #EDF2EC;
+    --dark: #090E0A;
+    --warm: #0F1A11;
+    --gold: #3E8C56;
+    --gold-light: #6AB87E;
+    --muted: #4A6B52;
+    --border: rgba(62,140,86,0.22);
   }
 
   html { scroll-behavior: smooth; }
@@ -32,7 +32,7 @@
   /* Custom cursor */
   .cursor {
     width: 8px; height: 8px;
-    background: var(--gold);
+    background: #D4873A;
     border-radius: 50%;
     position: fixed;
     pointer-events: none;
@@ -96,15 +96,15 @@
   .hero-bg {
     position: absolute; inset: 0;
     background: 
-      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(201,169,110,0.06) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(201,169,110,0.04) 0%, transparent 50%);
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(62,140,86,0.09) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(62,140,86,0.06) 0%, transparent 50%);
   }
 
   .hero-grid {
     position: absolute; inset: 0;
     background-image: 
-      linear-gradient(rgba(201,169,110,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(201,169,110,0.03) 1px, transparent 1px);
+      linear-gradient(rgba(62,140,86,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(62,140,86,0.05) 1px, transparent 1px);
     background-size: 80px 80px;
     mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
   }
@@ -122,7 +122,7 @@
     display: inline-block;
     width: 30px;
     height: 1px;
-    background: var(--gold);
+    background: #D4873A;
     vertical-align: middle;
     margin-right: 16px;
   }
@@ -180,8 +180,8 @@
     background: rgba(242,237,228,0.08);
   }
   .waitlist-form button {
-    background: var(--gold);
-    border: 1px solid var(--gold);
+    background: #D4873A;
+    border: 1px solid #D4873A;
     color: var(--dark);
     font-family: 'DM Mono', monospace;
     font-size: 10px;
@@ -194,7 +194,7 @@
     white-space: nowrap;
   }
   .waitlist-form button:hover {
-    background: var(--gold-light);
+    background: #E8A05A;
   }
 
   .form-note {
@@ -242,7 +242,7 @@
     border-bottom: 1px solid var(--border);
     display: flex;
     gap: 80px;
-    background: rgba(242,237,228,0.02);
+    background: rgba(238,240,232,0.02);
   }
   .stat {
     display: flex;
@@ -282,7 +282,7 @@
     content: '';
     display: block;
     width: 40px; height: 1px;
-    background: var(--gold);
+    background: #D4873A;
   }
 
   h2 {
@@ -315,7 +315,7 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 1px;
-    background: var(--gold);
+    background: #D4873A;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.4s ease;
@@ -406,7 +406,7 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--dark);
-    background: var(--gold);
+    background: #D4873A;
     padding: 4px 12px;
     margin-bottom: 32px;
   }
@@ -459,7 +459,7 @@
   .cta-btn {
     display: inline-block;
     background: transparent;
-    border: 1px solid var(--gold);
+    border: 1px solid #D4873A;
     color: var(--gold);
     font-family: 'DM Mono', monospace;
     font-size: 10px;
@@ -474,7 +474,7 @@
     text-align: center;
   }
   .cta-btn:hover {
-    background: var(--gold);
+    background: #D4873A;
     color: var(--dark);
   }
 
@@ -525,7 +525,7 @@
   .tv-bg {
     position: absolute; inset: 0;
     background: 
-      radial-gradient(ellipse 60% 60% at 50% 30%, rgba(201,169,110,0.08) 0%, transparent 60%);
+      radial-gradient(ellipse 60% 60% at 50% 30%, rgba(62,140,86,0.12) 0%, transparent 60%);
   }
   .tv-sample {
     position: relative;
@@ -600,8 +600,8 @@
   .final-form input::placeholder { color: var(--muted); }
   .final-form input:focus { border-color: rgba(201,169,110,0.5); }
   .final-form button {
-    background: var(--gold);
-    border: 1px solid var(--gold);
+    background: #D4873A;
+    border: 1px solid #D4873A;
     color: var(--dark);
     font-family: 'DM Mono', monospace;
     font-size: 10px;
@@ -612,7 +612,7 @@
     cursor: none;
     transition: background 0.3s;
   }
-  .final-form button:hover { background: var(--gold-light); }
+  .final-form button:hover { background: #E8A05A; }
 
   /* Footer */
   footer {
@@ -891,17 +891,27 @@
   reveals.forEach(el => observer.observe(el));
 
   // Waitlist signup
-  function handleSignup(inputId, successId) {
-    const email = document.getElementById(inputId).value;
+  async function handleSignup(inputId, successId) {
+    const emailEl = document.getElementById(inputId);
+    const email = emailEl.value.trim();
     if (!email || !email.includes('@')) {
-      document.getElementById(inputId).style.borderColor = 'rgba(201,100,100,0.5)';
-      setTimeout(() => document.getElementById(inputId).style.borderColor = '', 1500);
+      emailEl.style.borderColor = 'rgba(201,100,100,0.5)';
+      setTimeout(() => emailEl.style.borderColor = '', 1500);
       return;
     }
-    document.getElementById(inputId).value = '';
+
+    try {
+      await fetch('https://tally.so/r/PdbpJV', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ email })
+      });
+    } catch (e) {
+      // Silent fail — user still sees success
+    }
+
+    emailEl.value = '';
     document.getElementById(successId).classList.add('show');
-    // In production: send to your backend / Mailchimp / Airtable
-    console.log('Signup:', email);
   }
 
   // Enter key on inputs
